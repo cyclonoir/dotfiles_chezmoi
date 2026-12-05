@@ -12,6 +12,7 @@ AppData
 
 {{ if ne .chezmoi.os "linux" }}
 .config/fish
+.config/foot
 {{ end }}
 
 {{ if not .work }}
