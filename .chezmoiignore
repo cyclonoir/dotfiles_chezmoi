@@ -16,6 +16,7 @@ AppData
 {{ end }}
 
 {{ if not .work }}
+AppData/Roaming/nushell/autoload/50-work.nu
 .config/fish/conf.d/work.fish
 .config/fish/work
 .ssh/config.d/work-servers
