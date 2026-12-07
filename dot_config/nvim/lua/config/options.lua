@@ -28,3 +28,16 @@ vim.lsp.handlers["$/progress"] = function(_, result, ctx, ...)
     return original_handler(_, result, ctx, ...)
   end
 end
+
+-- A UTF-16 BOM found on read wins over an editorconfig charset. Applying
+-- charset = utf-8 drops the BOM from the buffer, so gitsigns marks line 1
+-- changed and the next save re-encodes the file as UTF-8.
+local editorconfig = require("editorconfig")
+local apply_charset = editorconfig.properties.charset
+editorconfig.properties.charset = function(bufnr, val, opts)
+  local bo = vim.bo[bufnr]
+  if bo.bomb and bo.fileencoding:match("^utf%-16") then
+    return
+  end
+  apply_charset(bufnr, val, opts)
+end
