@@ -13,6 +13,8 @@ AppData
 {{ if ne .chezmoi.os "linux" }}
 .config/fish
 .config/foot
+# Clears Neovim's background so foot's translucent one shows through.
+.config/nvim/lua/plugins/transparent-background.lua
 {{ end }}
 
 {{ if not .work }}
