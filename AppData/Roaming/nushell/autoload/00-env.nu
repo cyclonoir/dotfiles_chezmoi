@@ -1,11 +1,7 @@
-# Environment variables for this machine (Windows).
-
 $env.EDITOR = "nvim"
 
-# Installed tools to leave out of refresh-tool-init anyway. Adding "atuin"
-# here keeps nushell's built-in ctrl-r instead of atuin's history search.
+# Tools for refresh-tool-init to skip, such as "atuin" to keep nushell's ctrl-r.
 $env.NU_TOOL_INIT_SKIP = []
 
-# $env.CARAPACE_BRIDGES is deliberately unset. Bridging carapace to zsh/fish/
-# bash completions requires those shells to be installed and shells out to them
-# on demand, which is a poor trade where process creation is this expensive.
+# CARAPACE_BRIDGES stays unset, because bridging starts a zsh, fish or bash
+# process on demand, which is slow on Windows.

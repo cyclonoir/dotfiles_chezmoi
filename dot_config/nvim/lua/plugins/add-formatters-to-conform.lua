@@ -13,7 +13,7 @@ return {
         stdin = true,
       },
       prettier = {
-        -- editor-global defaults; project .prettierrc still wins via file-override
+        -- A project's .prettierrc still wins, through file-override.
         prepend_args = { "--prose-wrap", "always", "--print-width", "80", "--config-precedence", "file-override" },
       },
     },

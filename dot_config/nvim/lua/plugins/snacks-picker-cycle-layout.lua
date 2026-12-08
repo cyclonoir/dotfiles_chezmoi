@@ -16,7 +16,7 @@ return {
         end,
       },
       win = {
-        -- NOTE: <a-l> is swallowed by wezterm's AdjustPaneSize binding, so use <a-o>
+        -- Not <a-l>, which wezterm's AdjustPaneSize binding takes.
         input = { keys = { ["<a-o>"] = { "cycle_layout", mode = { "i", "n" } } } },
         list = { keys = { ["<a-o>"] = "cycle_layout" } },
       },

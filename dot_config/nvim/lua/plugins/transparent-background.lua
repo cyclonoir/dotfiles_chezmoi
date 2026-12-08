@@ -1,8 +1,5 @@
--- Linux only (see .chezmoiignore): pairs with the translucent background in foot.ini.
--- A colorscheme paints its own background color over foot's, and foot keeps that color opaque. Each
--- time a colorscheme loads, this clears Normal's background color from every group that uses it, so
--- those cells show foot's translucent background. Groups with a background of their own (floats,
--- cursor line, selection, diffs) stay opaque. `init` runs before the startup colorscheme is applied.
+-- foot keeps a colorscheme's own background color opaque, so clear it to show foot's translucent one.
+-- `init` runs before the startup colorscheme is applied.
 return {
   name = "transparent-background",
   dir = vim.fn.stdpath("config"),

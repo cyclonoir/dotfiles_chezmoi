@@ -1,7 +1,5 @@
 function audit-all --description 'Each image the given hosts started containers from, with its first start'
-    # audit-all HOST... [--since WHEN] [--until WHEN]
-    #   HOST     SSH targets (e.g. aliases from ~/.ssh/config)
-    #   --since  passed to journalctl, e.g. "2026-05-07" or "2 days ago"; --until likewise
+    # audit-all HOST... [--since WHEN] [--until WHEN]   (WHEN as journalctl takes it)
     argparse --min-args 1 since= until= -- $argv; or return
     set -l prog '/container start/ && match($0,/[ ,]image=[^ ,)]+/){img=substr($0,RSTART+7,RLENGTH-7); if(!(img in seen)){seen[img]=1; print $4","$6","img}}'
     set -l remote "journalctl -u docker-events-start.service"
@@ -9,7 +7,6 @@ function audit-all --description 'Each image the given hosts started containers 
     set -q _flag_until; and set remote "$remote --until '$_flag_until'"
     set remote "$remote | awk '$prog'"
 
-    # Query every host at once, then print them in the order given.
     set -l tmp (mktemp -d)
     for h in $argv
         ssh $h $remote >$tmp/$h &

@@ -1,2 +1,2 @@
-# ansi paints with the terminal's own colors, so bat follows wezterm's Everforest, as on Linux.
+# ansi uses the terminal's colors, so bat follows wezterm's palette.
 --theme="ansi"

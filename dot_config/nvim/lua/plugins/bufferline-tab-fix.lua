@@ -1,19 +1,8 @@
--- When a colorscheme defines no BufferLine* highlight groups, bufferline
--- derives its own: tab_selected.fg from TabLineSel.bg, and tab_selected.bg from
--- Normal.bg. In themes where those two colours are near-identical -- gruvbox
--- and rose-pine both are -- the selected tab's label becomes invisible.
---
--- A pinned replacement colour would only ever suit the theme it was chosen for,
--- so instead measure the contrast the active theme actually produces and step
--- in only when it falls below a legibility threshold, borrowing an accent the
--- theme itself defines.
---
--- opts.highlights may be a function. bufferline calls it with freshly derived
--- defaults, and calls it again on every ColorScheme event
--- (update_highlights -> setup -> Config:resolve), so this re-evaluates per
--- theme without needing an autocmd of its own. resolve() runs before merge(),
--- so returning a partial table is enough: keys left out keep the theme's
--- own values.
+-- bufferline derives tab_selected's fg from TabLineSel.bg and its bg from
+-- Normal.bg. In gruvbox and rose-pine those are near-identical, so the selected
+-- tab's label vanishes. A fixed colour would suit one theme only, so borrow an
+-- accent from the active theme when the contrast is too low.
+-- bufferline calls opts.highlights again on every ColorScheme event.
 
 local MIN_CONTRAST = 3.0 -- WCAG ratio for large/bold UI text
 
@@ -54,8 +43,7 @@ local function group_fg(name)
   return ("#%06x"):format(hl.fg)
 end
 
--- Ordered by how much they read as an "accent", ending in Normal, whose fg is
--- legible against Normal.bg by definition and so acts as a guaranteed fallback.
+-- Normal goes last, since its fg is legible against Normal.bg by definition.
 local CANDIDATES = { "Function", "String", "Identifier", "Special", "Directory", "Normal" }
 
 return {
@@ -67,7 +55,7 @@ return {
 
       local current = contrast(fg, bg)
       if current and current >= MIN_CONTRAST then
-        return {} -- the theme's own colours are legible; leave them alone
+        return {}
       end
 
       local best, best_ratio = nil, current or 0
@@ -80,7 +68,7 @@ return {
         end
       end
 
-      if not best then return {} end -- nothing resolvable (e.g. bg is "NONE")
+      if not best then return {} end
       return { tab_selected = { fg = best } }
     end,
   },

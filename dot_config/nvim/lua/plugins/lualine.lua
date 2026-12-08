@@ -1,15 +1,11 @@
--- declutter the statusline: filename only (no path), no root_dir,
--- and breadcrumbs limited to type containers
 return {
   "nvim-lualine/lualine.nvim",
   opts = function(_, opts)
     local icons = LazyVim.config.icons
 
-    -- The lualine theme for the current colorscheme (its own, else one built from its
-    -- highlights), with section c pinned to one bg: trouble bakes lualine_c_normal's bg
-    -- into its highlight groups, but themes like gruvbox's change c's bg per mode.
-    -- Theme modules are reloaded each time, since some read the colorscheme's palette
-    -- when loaded.
+    -- Section c keeps one bg in every mode, because trouble bakes lualine_c_normal's
+    -- bg into its highlight groups. Theme modules are reloaded because some read the
+    -- colorscheme's palette when loaded.
     local function theme()
       local function load(name)
         package.loaded[name] = nil
@@ -24,8 +20,8 @@ return {
     end
     opts.options.theme = theme()
 
-    -- A theme table doesn't follow later colorscheme changes (on Linux, Noctalia
-    -- switches them while Neovim runs), so rebuild it on each one.
+    -- A theme table doesn't follow colorscheme changes, which Noctalia makes while
+    -- Neovim runs.
     vim.api.nvim_create_autocmd("ColorScheme", {
       group = vim.api.nvim_create_augroup("lualine_follow_colorscheme", { clear = true }),
       callback = function()
@@ -35,8 +31,6 @@ return {
       end,
     })
 
-    -- breadcrumbs: type containers only, no methods/properties
-    -- (LazyVim's own version is off via vim.g.trouble_lualine = false)
     local symbols = require("trouble").statusline({
       mode = "lsp_document_symbols",
       groups = {},
@@ -49,9 +43,8 @@ return {
       hl_group = "lualine_c_normal",
     })
 
-    -- lualine's branch component searches upward for .git joining paths with a
-    -- hardcoded \ on Windows, so it finds nothing when the buffer path uses forward
-    -- slashes (picker / LSP jumps). gitsigns resolves the repo via git itself.
+    -- lualine's branch component joins paths with \ on Windows, so it finds no .git
+    -- for buffer paths with forward slashes. gitsigns asks git itself.
     opts.sections.lualine_b = {
       { function() return vim.b.gitsigns_head or "" end, icon = "" },
     }
@@ -64,8 +57,7 @@ return {
         symbols = { modified = "●", readonly = "󰌾", unnamed = "", newfile = "" },
       },
       {
-        -- trouble emits %* after each segment, which resets to StatusLine's bg and
-        -- leaves its separator/trailing spaces a different color. Reset to section c.
+        -- trouble's %* resets to StatusLine's bg; reset to section c's instead.
         function()
           return (symbols.get():gsub("%%%*", "%%#lualine_c_normal#"))
         end,
@@ -75,7 +67,6 @@ return {
       },
     }
 
-    -- drops LazyVim's snacks profiler, noice cmdline (showcmd) and dap components
     opts.sections.lualine_x = {
       {
         "diagnostics",

@@ -1,6 +1,5 @@
-# Work machines also get config.d/work-servers: the internal server hosts, kept encrypted in the
-# dotfiles repo. IdentitiesOnly stops ssh offering a key loaded in an agent before the one named here,
-# which GitHub would accept as the wrong account.
+# IdentitiesOnly stops ssh offering an agent's key before the one named here, which GitHub would
+# accept as the wrong account.
 Include config.d/*
 
 Host personal.github.com

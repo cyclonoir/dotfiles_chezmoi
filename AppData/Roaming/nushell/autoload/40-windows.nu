@@ -1,13 +1,6 @@
-# Settings and commands specific to this machine (Windows).
-
-# Stop nushell emitting the OSC 9;9 (report cwd) and OSC 133 (mark prompt
-# boundaries) escape sequences to the terminal.
 $env.config.shell_integration.osc9_9 = false
 $env.config.shell_integration.osc133 = false
 
-# Windows ships no ssh-copy-id. This lives in the per-machine file rather than
-# the shared one because Linux does ship it, and a nushell command of the same
-# name would shadow the real binary there.
 def ssh-copy-id [host: string, identity_file: path] {
     open $identity_file | ssh $host "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 }
@@ -18,7 +11,7 @@ alias deps = uv run --project c:/Users/adam.miller/Documents/Projects/py_scripts
 
 def audit-all [
     ...hosts: string      # one or more SSH targets
-    --since: string = ""  # passed to journalctl, e.g. "2026-05-07" or "2 days ago"
+    --since: string = ""  # passed to journalctl, for example "2026-05-07" or "2 days ago"
     --until: string = ""
 ] {
     let prog = '/container start/ && match($0,/[ ,]image=[^ ,)]+/){img=substr($0,RSTART+7,RLENGTH-7); if(!(img in seen)){seen[img]=1; print $4","$6","img}}'
@@ -35,11 +28,7 @@ def audit-all [
     } | flatten
 }
 
-# management
-
-# Compile a .tex file with pdflatex inside the container.
-# The current directory is mounted at /work, so output lands next to
-# the source and is owned by you (via --userns=keep-id).
+# Compile a .tex file with pdflatex in a container; the PDF lands beside it.
 export def tex [
     file: string                                # .tex file in the current directory
     --image: string = "localhost/latex-rubric"  # image name or tag
@@ -52,7 +41,7 @@ export def tex [
 
     let args = [
         --rm
-        --userns=keep-id                    # output files stay yours, not root's
+        --userns=keep-id
         --volume $"($env.PWD):/work:z"      # :z relabels for SELinux, ignored elsewhere
         --workdir /work
         $image

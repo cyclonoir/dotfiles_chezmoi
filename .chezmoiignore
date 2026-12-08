@@ -1,19 +1,17 @@
-# Target paths each kind of machine leaves out.
-
-# The passphrase-encrypted age identity: the decrypt-age-key script reads it from the source.
+README.md
+# The decrypt-age-key script reads this from the source.
 key.txt.age
 
 {{ if ne .chezmoi.os "windows" }}
 AppData
 .config/wezterm
-# On Linux, dev-setup's noctalia-theme.lua picks the colorscheme to match the desktop palette.
+# On Linux, dev-setup's noctalia-theme.lua picks the colorscheme.
 .config/nvim/lua/plugins/theme.lua
 {{ end }}
 
 {{ if ne .chezmoi.os "linux" }}
 .config/fish
 .config/foot
-# Clears Neovim's background so foot's translucent one shows through.
 .config/nvim/lua/plugins/transparent-background.lua
 {{ end }}
 

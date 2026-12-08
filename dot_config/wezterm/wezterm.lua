@@ -10,9 +10,7 @@ config.window_frame = {
 	active_titlebar_bg = "#232a2e",
 	inactive_titlebar_bg = "#232a2e",
 }
--- Everforest, as the Linux machines show it: the terminal colors of Noctalia's "Everforest" palette
--- (dark), which Noctalia gives foot there (api.noctalia.dev/palettes/Everforest). The tab bar uses
--- the palette's surface colors.
+-- Noctalia's dark Everforest palette, as foot shows it on Linux (api.noctalia.dev/palettes/Everforest).
 config.colors = {
 	foreground = "#d3c6aa",
 	background = "#1e2326",

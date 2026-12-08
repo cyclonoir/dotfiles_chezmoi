@@ -1,17 +1,11 @@
-# Core nushell settings. Aliases, commands, environment variables and tool
-# integrations live in autoload/; see env.nu for the load order.
-
-# The sqlite backend records timestamps, exit codes and session ids that the
-# plaintext one cannot. Fields are assigned individually rather than replacing
-# $env.config.history wholesale, so keys left unset keep following nushell's
-# defaults as those change.
+# One field at a time, because replacing $env.config.history would drop
+# nushell's defaults for the rest.
 $env.config.history.file_format = "sqlite"
 $env.config.history.max_size = 5_000_000
 $env.config.history.sync_on_enter = true
 $env.config.history.isolation = false
 
-# `++=` appends. A plain `=` here would silently discard every keybinding
-# nushell ships with.
+# `++=`, not `=`, which would drop nushell's own keybindings.
 $env.config.keybindings ++= [
     {
         name: fzf_fuzzy_search

@@ -1,12 +1,9 @@
--- Options are automatically loaded before lazy.nvim startup
--- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
--- Add any additional options here
 vim.opt.relativenumber = true
 
 vim.opt.sidescrolloff = 30
 vim.opt.colorcolumn = "80"
 
--- own trouble breadcrumb component is built in plugins/lualine.lua
+-- plugins/lualine.lua builds its own trouble breadcrumbs.
 vim.g.trouble_lualine = false
 
 vim.opt.tabstop = 4
@@ -29,9 +26,8 @@ vim.lsp.handlers["$/progress"] = function(_, result, ctx, ...)
   end
 end
 
--- A UTF-16 BOM found on read wins over an editorconfig charset. Applying
--- charset = utf-8 drops the BOM from the buffer, so gitsigns marks line 1
--- changed and the next save re-encodes the file as UTF-8.
+-- A UTF-16 BOM wins over an editorconfig charset. Applying utf-8 drops the
+-- BOM, so gitsigns marks line 1 changed and the next save re-encodes the file.
 local editorconfig = require("editorconfig")
 local apply_charset = editorconfig.properties.charset
 editorconfig.properties.charset = function(bufnr, val, opts)

@@ -1,6 +1,5 @@
 function tex --description 'Compile a .tex file with pdflatex in a container; the PDF lands beside it'
     # tex FILE [--image NAME] [-q|--quiet] [-- PDFLATEX_FLAGS...]
-    # The current directory is mounted at /work; --userns=keep-id keeps the output yours, not root's.
     argparse --min-args 1 image= q/quiet -- $argv; or return
     set -l file $argv[1]
     set -q _flag_image; or set _flag_image localhost/latex-rubric
