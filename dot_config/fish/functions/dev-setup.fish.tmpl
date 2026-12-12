@@ -1,0 +1,14 @@
+# Runs ~/dev-setup's install.sh, or its verify.sh with `dev-setup verify`. chezmoi init records whether
+# this is a work machine. On a work machine the function adds --work, so a run never leaves out the
+# work-only setup.
+function dev-setup --description 'Run ~/dev-setup for this machine: dev-setup [verify] [options]'
+    set -l script install.sh
+    if test (count $argv) -gt 0; and test $argv[1] = verify
+        set script verify.sh
+        set -e argv[1]
+    end
+{{- if .work }}
+    set -p argv --work
+{{- end }}
+    ~/dev-setup/$script $argv
+end
